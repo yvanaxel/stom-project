@@ -1,0 +1,390 @@
+{/* Edit Stock Modal */}
+{isEditModalOpen && selectedItem && (
+  <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+    <div className="bg-gray-800 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="p-6">
+        <div className="flex justify-between items-start">
+          <h2 className="text-xl font-bold">Edit Stock</h2>
+          <button
+            onClick={() => setIsEditModalOpen(false)}
+            className="text-gray-400 hover:text-white"
+          >
+            <FiX size={24} />
+          </button>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Product Details */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-semibold">Product Information</h3>
+            
+            <div>
+              <label className="block text-sm text-gray-400 mb-1">Product Name</label>
+              <p className="bg-gray-700 rounded-lg px-4 py-2">{selectedItem.productName}</p>
+            </div>
+            
+            <div>
+              <label className="block text-sm text-gray-400 mb-1">Category</label>
+              <p className="bg-gray-700 rounded-lg px-4 py-2">{selectedItem.category}</p>
+            </div>
+            
+            <div>
+              <label className="block text-sm text-gray-400 mb-1">SKU</label>
+              <p className="bg-gray-700 rounded-lg px-4 py-2">{selectedItem.sku}</p>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Current Stock</label>
+                <p className="bg-gray-700 rounded-lg px-4 py-2">{selectedItem.currentStock}</p>
+              </div>
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Min Stock Level</label>
+                <p className="bg-gray-700 rounded-lg px-4 py-2">{selectedItem.minimumStockLevel}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Edit Form */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Update Stock Information</h3>
+            
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Cost Price (RWF)</label>
+                  <input
+                    type="number"
+                    className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    value={selectedItem.costPrice || ''}
+                    onChange={(e) => setSelectedItem({
+                      ...selectedItem,
+                      costPrice: e.target.value,
+                      totalCostPrice: e.target.value * selectedItem.currentStock
+                    })}
+                    min="0"
+                    step="100"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Sale Price (RWF)</label>
+                  <input
+                    type="number"
+                    className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    value={selectedItem.salePrice || ''}
+                    onChange={(e) => setSelectedItem({
+                      ...selectedItem,
+                      salePrice: e.target.value,
+                      totalSalePrice: e.target.value * selectedItem.currentStock
+                    })}
+                    min="0"
+                    step="100"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">New Stock Amount</label>
+                  <input
+                    type="number"
+                    className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    value={selectedItem.currentStock}
+                    onChange={(e) => setSelectedItem({
+                      ...selectedItem,
+                      currentStock: e.target.value,
+                      totalCostPrice: e.target.value * (selectedItem.costPrice || 0),
+                      totalSalePrice: e.target.value * (selectedItem.salePrice || 0)
+                    })}
+                    min="0"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Min Stock Level</label>
+                  <input
+                    type="number"
+                    className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    value={selectedItem.minimumStockLevel}
+                    onChange={(e) => setSelectedItem({
+                      ...selectedItem,
+                      minimumStockLevel: e.target.value
+                    })}
+                    min="0"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Total Cost (RWF)</label>
+                  <p className="bg-gray-700 rounded-lg px-4 py-2 font-medium">
+                    {formatCurrency(selectedItem.currentStock * (selectedItem.costPrice || 0))}
+                  </p>
+                </div>
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Total Sale Value (RWF)</label>
+                  <p className="bg-gray-700 rounded-lg px-4 py-2 font-medium text-green-400">
+                    {formatCurrency(selectedItem.currentStock * (selectedItem.salePrice || 0))}
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Date</label>
+                <input
+                  type="date"
+                  className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={selectedItem.date || new Date().toISOString().split('T')[0]}
+                  onChange={(e) => setSelectedItem({
+                    ...selectedItem,
+                    date: e.target.value
+                  })}
+                />
+              </div>
+            </div>
+
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                onClick={() => setIsEditModalOpen(false)}
+                className="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={async () => {
+                  try {
+                    await updateStock(selectedItem._id, {
+                      currentStock: parseInt(selectedItem.currentStock),
+                      minimumStockLevel: parseInt(selectedItem.minimumStockLevel),
+                      costPrice: parseFloat(selectedItem.costPrice),
+                      salePrice: parseFloat(selectedItem.salePrice),
+                      date: selectedItem.date
+                    });
+                    toast.success("Stock updated successfully");
+                    setIsEditModalOpen(false);
+                    fetchStocks();
+                  } catch (error) {
+                    toast.error(error.response?.data?.message || "Failed to update stock");
+                  }
+                }}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+              >
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+{/* Add Stock Modal */}
+{isAddModalOpen && (
+  <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+    <div className="bg-gray-800 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="p-6">
+        <div className="flex justify-between items-start">
+          <h2 className="text-xl font-bold">Add Stock</h2>
+          <button
+            onClick={() => setIsAddModalOpen(false)}
+            className="text-gray-400 hover:text-white"
+          >
+            <FiX size={24} />
+          </button>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Product Details */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-semibold">Selected Product</h3>
+            
+            {newStock.product ? (
+              <>
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Product Name</label>
+                  <p className="bg-gray-700 rounded-lg px-4 py-2">
+                    {products.find(p => p._id === newStock.product)?.productName || 'Not selected'}
+                  </p>
+                </div>
+                
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Category</label>
+                  <p className="bg-gray-700 rounded-lg px-4 py-2">
+                    {products.find(p => p._id === newStock.product)?.category || 'Not selected'}
+                  </p>
+                </div>
+                
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">SKU</label>
+                  <p className="bg-gray-700 rounded-lg px-4 py-2">
+                    {products.find(p => p._id === newStock.product)?.sku || 'Not selected'}
+                  </p>
+                </div>
+                
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Current Stock</label>
+                  <p className="bg-gray-700 rounded-lg px-4 py-2">
+                    {products.find(p => p._id === newStock.product)?.currentStock || 0}
+                  </p>
+                </div>
+              </>
+            ) : (
+              <div className="text-gray-400 italic">No product selected</div>
+            )}
+          </div>
+
+          {/* Add Form */}
+          <form onSubmit={handleAddStock} className="space-y-4">
+            <h3 className="text-lg font-semibold">Stock Information</h3>
+            
+            <div>
+              <label className="block text-sm text-gray-400 mb-1">Select Product *</label>
+              <select
+                className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value={newStock.product}
+                onChange={(e) => {
+                  const selectedProduct = products.find(p => p._id === e.target.value);
+                  setNewStock({ 
+                    ...newStock, 
+                    product: e.target.value,
+                    costPrice: selectedProduct?.costPrice || '',
+                    salePrice: selectedProduct?.salePrice || ''
+                  });
+                }}
+                required
+              >
+                <option value="">-- Select Product --</option>
+                {products.map((product) => (
+                  <option key={product._id} value={product._id}>
+                    {product.productName} ({product.category}) - {product.sku}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Cost Price (RWF) *</label>
+                <input
+                  type="number"
+                  className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={newStock.costPrice || ''}
+                  onChange={(e) => setNewStock({ 
+                    ...newStock, 
+                    costPrice: e.target.value,
+                    totalCostPrice: e.target.value * (newStock.currentStock || 0)
+                  })}
+                  min="0"
+                  step="100"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Sale Price (RWF) *</label>
+                <input
+                  type="number"
+                  className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={newStock.salePrice || ''}
+                  onChange={(e) => setNewStock({ 
+                    ...newStock, 
+                    salePrice: e.target.value,
+                    totalSalePrice: e.target.value * (newStock.currentStock || 0)
+                  })}
+                  min="0"
+                  step="100"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Amount to Add *</label>
+                <input
+                  type="number"
+                  className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={newStock.currentStock}
+                  onChange={(e) => setNewStock({ 
+                    ...newStock, 
+                    currentStock: e.target.value,
+                    totalCostPrice: e.target.value * (newStock.costPrice || 0),
+                    totalSalePrice: e.target.value * (newStock.salePrice || 0)
+                  })}
+                  min="1"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Min Stock Alert *</label>
+                <input
+                  type="number"
+                  className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={newStock.minimumStockLevel}
+                  onChange={(e) => setNewStock({ 
+                    ...newStock, 
+                    minimumStockLevel: e.target.value 
+                  })}
+                  min="1"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Total Cost (RWF)</label>
+                <p className="bg-gray-700 rounded-lg px-4 py-2 font-medium">
+                  {formatCurrency((newStock.currentStock || 0) * (newStock.costPrice || 0))}
+                </p>
+              </div>
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Total Sale Value (RWF)</label>
+                <p className="bg-gray-700 rounded-lg px-4 py-2 font-medium text-green-400">
+                  {formatCurrency((newStock.currentStock || 0) * (newStock.salePrice || 0))}
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm text-gray-400 mb-1">Date *</label>
+              <input
+                type="date"
+                className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value={newStock.date || new Date().toISOString().split('T')[0]}
+                onChange={(e) => setNewStock({ ...newStock, date: e.target.value })}
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm text-gray-400 mb-1">Notes</label>
+              <textarea
+                className="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value={newStock.notes}
+                onChange={(e) => setNewStock({ ...newStock, notes: e.target.value })}
+                rows="3"
+              />
+            </div>
+
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setIsAddModalOpen(false)}
+                className="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+              >
+                <FiPlus /> Add Stock
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+)}

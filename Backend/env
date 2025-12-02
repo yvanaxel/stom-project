@@ -1,0 +1,7 @@
+MONGO_URI=mongodb+srv://megacodesdev3:XAc0JZNeNa0w2eN8@cluster0.cynnuz8.mongodb.net/limas?retryWrites=true&w=majority&appName=Cluster0
+JWT_SECRET="bd11f2e52ecf6c572e81c74650b3a269a52bab43258d3bf75bdcb62a4e056c68d00ce7039d400ef8f946ac8095d65bfa239b78c7fab8e7f701d234df3e29895f"
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=LinkFy Connect
+SMTP_PASS=znljtnllyidfmkqk
+CLIENT_URL=http://localhost:5173
